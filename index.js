@@ -40,8 +40,8 @@ async function createAndSaveUser(username){
     const newwUser = await newUser.save()
     return newwUser 
 }
-
-app.post('/api/users', async (req, res) => {
+app.route('/api/users')
+  .post(async (req, res) => {
   try{
   const usernamee = req.body.username
   const data = await createAndSaveUser(usernamee)
@@ -50,12 +50,20 @@ app.post('/api/users', async (req, res) => {
       username: data.username,
       _id: data._id
     })
-  }
-    
+  }    
   catch (err) {
     res.status(500).json({ error: err.message })
   }
 })
+
+   .get(async (req, res) => {
+    try{
+    const data = await Users.find()
+    res.status(200).json(data)   
+    }catch(err) {
+      res.status(500).json({message : err.message})
+    }
+   })
 
 
 
